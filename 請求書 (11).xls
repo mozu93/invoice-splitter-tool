@@ -1,0 +1,1078 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="ja">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+.all_excel
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:16.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	mso-font-charset:128;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:middle;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	white-space:nowrap;}
+.header
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:20.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	text-align:right;
+	vertical-align:middle;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	white-space:nowrap;}
+.title
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:36.0pt;
+	font-weight:700;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	mso-font-charset:128;
+	mso-number-format:General;
+	text-align:center;
+	vertical-align:middle;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	white-space:nowrap;}
+.admin
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	mso-font-charset:128;
+	mso-number-format:General;
+	text-align:right;
+	vertical-align:middle;
+	mso-background-source:auto;
+	mso-pattern:black none;
+	white-space:nowrap;}
+.message1
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:20.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	text-align:general;
+	vertical-align:middle;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	white-space:nowrap;}
+.customer
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:20.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	mso-font-charset:128;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:middle;
+	mso-background-source:auto;
+	mso-pattern:black none;
+	white-space:nowrap;}
+.total_msg
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:26.0pt;
+	font-weight:700;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	text-align:general;
+	vertical-align:middle;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	white-space:nowrap;}
+.total
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:26.0pt;
+	font-weight:700;
+	font-style:normal;
+	text-decoration:underline;
+	text-underline-style:single;
+	font-family:游ゴシック, monospace;
+	text-align:general;
+	vertical-align:middle;
+	mso-background-source:auto;
+	mso-pattern:black none;
+	white-space:nowrap;}
+.detail
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	mso-font-charset:128;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:middle;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	white-space:nowrap;}
+.detail_start_left
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:700;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	text-align:center;
+	vertical-align:middle;
+	border-top:1.0pt solid windowtext;
+	border-right:.5pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:1.0pt solid windowtext;
+	white-space:nowrap;}
+.detail_start_middle
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:700;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	text-align:center;
+	vertical-align:middle;
+	border-top:1.0pt solid windowtext;
+	border-right:.5pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:.5pt solid windowtext;
+	white-space:nowrap;}
+.detail_start_right
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:700;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	text-align:center;
+	vertical-align:middle;
+	border-top:1.0pt solid windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:.5pt solid windowtext;
+	white-space:nowrap;}
+.detail_row_left
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	text-align:general;
+	vertical-align:middle;
+	border-top:.5pt solid windowtext;
+	border-right:.5pt solid windowtext;
+	border-bottom:none;
+	border-left:1.0pt solid windowtext;
+	white-space:nowrap;}
+.detail_row_middle
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	text-align:general;
+	vertical-align:middle;
+	border-top:.5pt solid windowtext;
+	border-right:.5pt solid windowtext;
+	border-bottom:none;
+	border-left:.5pt solid windowtext;
+	white-space:nowrap;}
+.detail_row_right
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	text-align:general;
+	vertical-align:middle;
+	border-top:.5pt solid windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:none;
+	border-left:.5pt solid windowtext;
+	white-space:nowrap;}
+.detail_amount_row_left
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	mso-font-charset:128;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:middle;
+	border-top:2.0pt double windowtext;
+	border-right:.5pt solid windowtext;
+	border-bottom:none;
+	border-left:1.0pt solid windowtext;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	white-space:nowrap;}
+.detail_amount_row_middle
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	mso-font-charset:128;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:middle;
+	border-top:2.0pt double windowtext;
+	border-right:.5pt solid windowtext;
+	border-bottom:none;
+	border-left:.5pt solid windowtext;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	white-space:nowrap;}
+.detail_amount_row_right
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	mso-font-charset:128;
+	mso-number-format:"\#\,\#\#0\;\[Red\]\\-\#\,\#\#0";
+	text-align:general;
+	vertical-align:middle;
+	border-top:2.0pt double windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:none;
+	border-left:.5pt solid windowtext;
+	mso-background-source:auto;
+	mso-pattern:black none;
+	white-space:nowrap;}
+.detail_end_left
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	mso-font-charset:128;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:middle;
+	border-top:2.0pt double windowtext;
+	border-right:.5pt solid windowtext;
+	border-bottom:1.0pt solid windowtext;
+	border-left:1.0pt solid windowtext;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	white-space:nowrap;}
+.detail_end_middle
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	mso-font-charset:128;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:middle;
+	border-top:2.0pt double windowtext;
+	border-right:.5pt solid windowtext;
+	border-bottom:1.0pt solid windowtext;
+	border-left:.5pt solid windowtext;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	white-space:nowrap;}
+.detail_end_right
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	mso-font-charset:128;
+	mso-number-format:"\#\,\#\#0\;\[Red\]\\-\#\,\#\#0";
+	text-align:general;
+	vertical-align:middle;
+	border-top:2.0pt double windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:1.0pt solid windowtext;
+	border-left:.5pt solid windowtext;
+	mso-background-source:auto;
+	mso-pattern:black none;
+	white-space:nowrap;}
+.bank
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:20.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	text-align:general;
+	vertical-align:middle;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	white-space:nowrap;}
+.work_memo_label
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:20.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	text-align:left;
+	vertical-align:middle;
+	white-space:nowrap;}
+.work_memo
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:18.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	text-align:left;
+	vertical-align:top;
+	border:1.0pt solid windowtext;
+	white-space:nowrap;}
+.result
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:22.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	text-align:right;
+	vertical-align:middle;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	white-space:nowrap;}
+ruby
+	{ruby-align:left;}
+rt
+	{color:windowtext;
+	font-size:6.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:游ゴシック, monospace;
+	mso-font-charset:128;
+	mso-char-type:katakana;}
+-->
+</style>
+</head>
+
+<body>
+<div align=center x:publishsource="Excel">
+
+<table border=0 cellpadding=0 cellspacing=0 width=1500 class="all_excel" style='border-collapse:collapse;table-layout:auto;width:100%'>
+	<colgroup>
+		<col class="all_excel" width="20">
+		<col class="all_excel" width="200">
+		<col class="all_excel" width="340">
+		<col class="all_excel" width="190">
+		<col class="all_excel" width="280">
+		<col class="all_excel" width="160">
+		<col class="all_excel" width="80">
+		<col class="all_excel" width="210">
+		<col class="all_excel" width="20">
+	</colgroup>
+
+	<tr class="header" height=44 style='height:33.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="header" height=44 style='height:33.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>NO.25-00210</td>
+		<td></td>
+	</tr>
+	<tr class="header" height=44 style='height:33.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>2025年9月2日</td>
+		<td></td>
+	</tr>
+<!-- 
+	<tr class="header" height=44 style='height:33.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+ -->
+	<tr class="header" height=44 style='height:33.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="title" height=77 style='height:57.75pt'>
+		<td></td>
+		<td></td>
+		<td colspan=5>御　請　求　書</td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="all_excel" height=34 style='mso-height-source:userset;height:25.5pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="customer" height=44 style='height:33.0pt'>
+		<td></td>
+		<td>アクサ生命保険㈱四日市支社</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="customer" height=44 style='height:33.0pt'>
+		<td></td>
+		<td>市街地整備課</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="customer" height=44 style='height:33.0pt'>
+		<td></td>
+		<td>伊藤　康子</td>
+		<td>様</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="customer" height=44 style='height:33.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="all_excel" height=34 style='height:25.5pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="admin" height=40 style='height:30.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>四日市商工会議所</td>
+		<td></td>
+	</tr>
+	<tr class="admin" height=40 style='height:30.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>総務・人事課</td>
+		<td></td>
+	</tr>
+	<tr class="admin" height=40 style='height:30.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>〒510-0085</td>
+		<td></td>
+	</tr>
+	<tr class="admin" height=40 style='height:30.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>三重県四日市市諏訪町2-5</td>
+		<td></td>
+	</tr>
+	<tr class="admin" height=40 style='height:30.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>TEL 059-352-8192</td>
+		<td></td>
+	</tr>
+	<tr class="admin" height=40 style='height:30.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>FAX 059-354-3737</td>
+		<td></td>
+	</tr>
+	<tr class="admin" height=40 style='height:30.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>登録番号：T6190005008873</td>
+		<td></td>
+	</tr>
+	<tr class="all_excel" height=34 style='height:25.5pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="all_excel" height=34 style='height:25.5pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="message1" height=44 style='height:33.0pt'>
+		<td></td>
+		<td colspan=3>施設使用料を下記の通りご請求申し上げます。</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class=message1 height=44 style='height:33.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="all_excel" height=34 style='height:25.5pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="all_excel" height=56 style='height:42.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td class="total_msg">ご請求金額</td>
+		<td class="total" align=right>8,382円(税込)</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="all_excel" height=34 style='height:25.5pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="all_excel" height=34 style='height:25.5pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="detail" height=41 style='height:30.75pt'>
+		<td></td>
+		<td>使用料金明細</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="detail" height=40 style='height:30.0pt'>
+		<td></td>
+		<td class="detail_start_left">利用日</td>
+		<td class="detail_start_middle">施設/備品</td>
+		<td class="detail_start_middle">時間／区分</td>
+		<td class="detail_start_middle">利用目的</td>
+		<td class="detail_start_middle">単価</td>
+		<td class="detail_start_middle">数量</td>
+		<td class="detail_start_right">金額</td>
+		<td></td>
+	</tr>
+	<tr class="detail" height=40 style='height:30.0pt'>
+		<td></td>
+		<td class="detail_row_left" style="text-align:left;">2025年9月19日</td>
+		<td class="detail_row_middle">小会議室</td>
+		<td class="detail_row_middle">午後</td>
+		<td class="detail_row_middle">通常利用</td>
+		<td class="detail_row_middle" style="text-align:right;">3,600円</td>
+		<td class="detail_row_middle" style="text-align:right;">1</td>
+		<td class="detail_row_right" style="text-align:right;">3,600円</td>
+		<td></td>
+	</tr>
+	<tr class="detail" height=40 style='height:30.0pt'>
+		<td></td>
+		<td class="detail_row_left" style="text-align:left;"></td>
+		<td class="detail_row_middle">冷房費</td>
+		<td class="detail_row_middle">午後</td>
+		<td class="detail_row_middle">-</td>
+		<td class="detail_row_middle" style="text-align:right;">720円</td>
+		<td class="detail_row_middle" style="text-align:right;">1</td>
+		<td class="detail_row_right" style="text-align:right;">720円</td>
+		<td></td>
+	</tr>
+	<tr class="detail" height=40 style='height:30.0pt'>
+		<td></td>
+		<td class="detail_row_left" style="text-align:left;">2025年10月17日</td>
+		<td class="detail_row_middle">研修室</td>
+		<td class="detail_row_middle">午後</td>
+		<td class="detail_row_middle">通常利用</td>
+		<td class="detail_row_middle" style="text-align:right;">3,300円</td>
+		<td class="detail_row_middle" style="text-align:right;">1</td>
+		<td class="detail_row_right" style="text-align:right;">3,300円</td>
+		<td></td>
+	</tr>
+	<tr class="detail" height=42 style='height:31.5pt'>
+		<td></td>
+		<td class="detail_amount_row_left" style="text-align:left;">小計</td>
+		<td class="detail_amount_row_middle"></td>
+		<td class="detail_amount_row_middle"></td>
+		<td class="detail_amount_row_middle"></td>
+		<td class="detail_amount_row_middle"></td>
+		<td class="detail_amount_row_middle"></td>
+		<td class="detail_amount_row_right" style="text-align:right;">7,620円</td>
+		<td></td>
+	</tr>
+	<tr class="detail" height=42 style='height:31.5pt'>
+		<td></td>
+		<td class="detail_amount_row_left" style="text-align:left;">消費税(10%)</td>
+		<td class="detail_amount_row_middle"></td>
+		<td class="detail_amount_row_middle"></td>
+		<td class="detail_amount_row_middle"></td>
+		<td class="detail_amount_row_middle"></td>
+		<td class="detail_amount_row_middle"></td>
+		<td class="detail_amount_row_right" style="text-align:right;">762円</td>
+		<td></td>
+	</tr>
+	<tr class="detail" height=42 style='height:31.5pt'>
+		<td></td>
+		<td class="detail_end_left" style="text-align:left;">合計</td>
+		<td class="detail_end_middle"></td>
+		<td class="detail_end_middle"></td>
+		<td class="detail_end_middle"></td>
+		<td class="detail_end_middle"></td>
+		<td class="detail_end_middle"></td>
+		<td class="detail_end_right" style="text-align:right;">8,382円</td>
+		<td></td>
+	</tr>
+
+	<tr class="all_excel" height=34 style='height:25.5pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="bank" height=44 style='height:33.0pt'>
+		<td></td>
+		<td style="text-align:left;">支払期限</td>
+		<td style="text-align:left;">2025年9月18日(木)</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="bank" height=44 style='height:33.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="bank" height=44 style='height:33.0pt'>
+		<td></td>
+		<td style="text-align:left;">振込銀行：</td>
+		<td style="text-align:left;">三十三銀行</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="bank" height=44 style='height:33.0pt'>
+		<td></td>
+		<td style="text-align:left;">支店名：</td>
+		<td style="text-align:left;">四日市市役所内支店</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="bank" height=44 style='height:33.0pt'>
+		<td></td>
+		<td style="text-align:left;">口座番号：</td>
+		<td style="text-align:left;">846146</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="bank" height=44 style='height:33.0pt'>
+		<td></td>
+		<td style="text-align:left;">口座種別：</td>
+		<td style="text-align:left;">普通</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="bank" height=44 style='height:33.0pt'>
+		<td></td>
+		<td style="text-align:left;">口座名義：</td>
+		<td style="text-align:left;">四日市商工会議所　会館</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="bank" height=44 style='height:33.0pt'>
+		<td></td>
+		<td style="text-align:left;">口座名義カナ：</td>
+		<td style="text-align:left;">ヨッカイチショウコウカイギショ　カイカン</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="all_excel" height=34 style='height:25.5pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+<!-- 
+	<tr class="message1" height=44 style='height:33.0pt'>
+		<td></td>
+		<td colspan=6 rowspan=2></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="message1" height=44 style='height:33.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="all_excel" height=34 style='height:25.5pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+ -->
+<!-- 
+	<tr height=44 style='height:33.0pt'>
+		<td></td>
+		<td class="work_memo_label" colspan=2>事務局記入欄</td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr height=44 style='height:33.0pt'>
+		<td></td>
+		<td class="work_memo" colspan=3 rowspan=4></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr height=44 style='height:33.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr height=44 style='height:33.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr height=44 style='height:33.0pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+ -->
+	<tr class="result" height=47 style='height:35.25pt'>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td>以上</td>
+		<td></td>
+	</tr>
+</table>
+
+</div>
+</body>
+
+</html>
