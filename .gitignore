@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# PyInstaller
+build/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+~$*
+*.tmp
+
+# Test output files
+分割後の請求書_*.xlsx
+書式保持_*.xlsx
+請求書 (*.xls
+
+# Distribution
+請求書分割ツール_配布版/

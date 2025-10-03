@@ -633,12 +633,12 @@ if __name__ == "__main__":
     # GUIアプリケーションを起動
     try:
         import tkinter as tk
-        from invoice_splitter_gui_v2 import InvoiceSplitterGUIV2
+        from invoice_splitter_gui_v3 import InvoiceSplitterGUIV3
 
-        print("請求書分割ツール GUI v2.0 を起動しています...")
+        print("請求書分割ツール GUI v3.0 を起動しています...")
 
         root = tk.Tk()
-        app = InvoiceSplitterGUIV2(root)
+        app = InvoiceSplitterGUIV3(root)
 
         # アプリケーション終了時の処理
         def on_closing():

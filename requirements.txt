@@ -1,0 +1,5 @@
+pandas
+openpyxl
+lxml
+pywin32
+reportlab

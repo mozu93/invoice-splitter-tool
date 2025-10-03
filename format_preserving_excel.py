@@ -2,9 +2,11 @@ import pandas as pd
 import openpyxl
 from openpyxl.utils.dataframe import dataframe_to_rows
 import re
+import os
+import time
 from datetime import datetime
 
-def split_invoice_with_format_preservation(original_invoice_path, template_path, output_filename_prefix, selected_date, output_format="excel"):
+def split_invoice_with_format_preservation(original_invoice_path, template_path, output_filename_prefix, selected_date, output_format="excel", output_folder=""):
     """
     書式を保持した請求書分割関数
 
@@ -14,6 +16,7 @@ def split_invoice_with_format_preservation(original_invoice_path, template_path,
         output_filename_prefix (str): 出力するファイル名の接頭辞
         selected_date (date): 選択された日付
         output_format (str): 出力形式 ("excel", "pdf")
+        output_folder (str): 出力フォルダのパス（空文字列の場合は現在のディレクトリ）
 
     Returns:
         str: 出力ファイルのパス
@@ -102,9 +105,12 @@ def split_invoice_with_format_preservation(original_invoice_path, template_path,
 
     # ヘッダー部分を慎重にコピー（書式を保持しながら）
     for i in range(len(header_part)):
-        # 24行目（i=23）のC24、D24、E24はスキップ（後で個別設定するため）
+        # 21行目（i=20）のC21、D21と24行目（i=23）のC24、D24、E24はスキップ（後で個別設定するため）
         for j in range(min(ws_template.max_column, header_part.shape[1])):
             if pd.notna(header_part.iloc[i, j]) and str(header_part.iloc[i, j]).strip():
+                # 21行目のC21、D21をスキップ
+                if i == 20 and j in [2, 3]:  # C21、D21をスキップ
+                    continue
                 # 24行目のC24、D24、E24をスキップ
                 if i == 23 and j in [2, 3, 4]:  # C24、D24、E24をスキップ
                     continue
@@ -114,17 +120,59 @@ def split_invoice_with_format_preservation(original_invoice_path, template_path,
                     cell = ws_template.cell(row=i+1, column=j+1)
                     # MergedCellの場合はスキップ
                     if cell.__class__.__name__ != 'MergedCell':
-                        cell.value = header_part.iloc[i, j]
+                        # H2（i=1, j=7）の場合は最初の利用日のddを末尾に追加
+                        if i == 1 and j == 7:  # H2の場合
+                            original_value = str(header_part.iloc[i, j])
+                            day_suffix = f"_{selected_date.strftime('%d')}"
+                            cell.value = original_value + day_suffix
+                        else:
+                            cell.value = header_part.iloc[i, j]
                 except Exception:
                     # 何らかのエラーが発生した場合はスキップ
                     pass
 
     # 7. 明細部分をクリアして新しいデータを挿入
     template_detail_start = 29  # 29行目から明細データ（1ベース）
-    template_detail_end = 35   # 35行目に小計（1ベース）
+    base_detail_end = 35   # 元の35行目に小計（1ベース）
+
+    # 明細データの行数を計算
+    detail_count = len(df_selected_details)
+    base_detail_rows = 6  # 元のテンプレートの明細行数（29-34行目）
+
+    # 5行を超える場合は行を挿入
+    if detail_count > base_detail_rows:
+        rows_to_insert = detail_count - base_detail_rows
+        # 35行目の前に必要な行数を挿入
+        for _ in range(rows_to_insert):
+            ws_template.insert_rows(base_detail_end)
+
+        # 追加された行に罫線とフォーマットをコピー
+        import copy
+        # 34行目（明細の最後の行）のフォーマットを参照
+        reference_row = 34
+        for insert_row in range(base_detail_end, base_detail_end + rows_to_insert):
+            for col in range(2, 9):  # B列からH列まで (2-8)
+                try:
+                    ref_cell = ws_template.cell(row=reference_row, column=col)
+                    new_cell = ws_template.cell(row=insert_row, column=col)
+
+                    # 全ての書式を完全にコピー
+                    new_cell.border = copy.copy(ref_cell.border)
+                    new_cell.font = copy.copy(ref_cell.font)
+                    new_cell.fill = copy.copy(ref_cell.fill)
+                    new_cell.alignment = copy.copy(ref_cell.alignment)
+                    new_cell.number_format = ref_cell.number_format
+                    new_cell.protection = copy.copy(ref_cell.protection)
+
+                except Exception as e:
+                    print(f"フォーマットコピーエラー: {e}")
+                    pass
+
+    # 新しい小計行位置を計算
+    new_detail_end = template_detail_start + detail_count
 
     # 明細部分をクリア（値のみ、書式は保持）
-    for row in range(template_detail_start, template_detail_end):
+    for row in range(template_detail_start, new_detail_end):
         for col in range(1, ws_template.max_column + 1):
             try:
                 cell = ws_template.cell(row=row, column=col)
@@ -135,33 +183,36 @@ def split_invoice_with_format_preservation(original_invoice_path, template_path,
 
     # 選択された明細をコピー（値のみ、書式は保持）
     for i, (idx, row_data) in enumerate(df_selected_details.iterrows()):
-        if template_detail_start + i < template_detail_end:
-            for j in range(min(ws_template.max_column, len(row_data))):
-                if pd.notna(row_data.iloc[j]) and str(row_data.iloc[j]).strip():
-                    try:
-                        cell = ws_template.cell(row=template_detail_start + i, column=j+1)
-                        if cell.__class__.__name__ != 'MergedCell':
-                            cell.value = row_data.iloc[j]
-                    except Exception:
-                        pass
+        for j in range(min(ws_template.max_column, len(row_data))):
+            if pd.notna(row_data.iloc[j]) and str(row_data.iloc[j]).strip():
+                try:
+                    cell = ws_template.cell(row=template_detail_start + i, column=j+1)
+                    if cell.__class__.__name__ != 'MergedCell':
+                        cell.value = row_data.iloc[j]
+                except Exception:
+                    pass
 
-    # 8. 金額更新（値のみ、書式は保持）
+    # 8. 金額更新（動的な位置に）
+    subtotal_row = new_detail_end
+    tax_row = subtotal_row + 1
+    total_row = tax_row + 1
+
     try:
-        cell = ws_template.cell(row=35, column=8)  # H35に小計
+        cell = ws_template.cell(row=subtotal_row, column=8)  # 小計
         if cell.__class__.__name__ != 'MergedCell':
             cell.value = f"{subtotal:,}円"
     except Exception:
         pass
 
     try:
-        cell = ws_template.cell(row=36, column=8)  # H36に消費税
+        cell = ws_template.cell(row=tax_row, column=8)  # 消費税
         if cell.__class__.__name__ != 'MergedCell':
             cell.value = f"{tax:,}円"
     except Exception:
         pass
 
     try:
-        cell = ws_template.cell(row=37, column=8)  # H37に合計
+        cell = ws_template.cell(row=total_row, column=8)  # 合計
         if cell.__class__.__name__ != 'MergedCell':
             cell.value = f"{total:,}円"
     except Exception:
@@ -178,11 +229,11 @@ def split_invoice_with_format_preservation(original_invoice_path, template_path,
     except Exception:
         pass
 
-    # D24に請求金額を設定
+    # E24に(税込)を設定
     try:
-        cell = ws_template.cell(row=24, column=4)  # D24に請求金額
+        cell = ws_template.cell(row=24, column=5)  # E24に(税込)
         if cell.__class__.__name__ != 'MergedCell':
-            cell.value = f"{total:,}円"
+            cell.value = "(税込)"
     except Exception:
         pass
 
@@ -196,7 +247,8 @@ def split_invoice_with_format_preservation(original_invoice_path, template_path,
 
     if footer_start_index is not None:
         footer_part = df_original.iloc[footer_start_index:]
-        template_footer_start_row = 41  # B41から支払い情報開始（1ベース）
+        # フッター開始位置を動的に計算（合計行の4行後）
+        template_footer_start_row = total_row + 4
 
         # フッター部分をコピー（値のみ、書式は保持）
         for i in range(len(footer_part)):
@@ -205,21 +257,114 @@ def split_invoice_with_format_preservation(original_invoice_path, template_path,
                     try:
                         cell = ws_template.cell(row=template_footer_start_row + i, column=j+1)
                         if cell.__class__.__name__ != 'MergedCell':
+                            # 支払期限は計算値を使用せず、元データをそのままコピー
                             cell.value = footer_part.iloc[i, j]
                     except Exception:
                         pass
 
+    # C列の支払期限位置に計算された支払期限を直接設定
+    try:
+        from datetime import timedelta
+        payment_deadline = selected_date - timedelta(days=1)
+        # 曜日も含めた形式で表示
+        weekdays = ['月', '火', '水', '木', '金', '土', '日']
+        weekday = weekdays[payment_deadline.weekday()]
+        # 動的な位置に設定（合計行の4行後のC列）
+        payment_deadline_row = total_row + 4
+        cell = ws_template.cell(row=payment_deadline_row, column=3)
+        if cell.__class__.__name__ != 'MergedCell':
+            cell.value = f"{payment_deadline.strftime('%Y年%m月%d日')}({weekday})"
+    except Exception:
+        pass
+
     # 10. ファイルの保存
-    base_filename = f"{output_filename_prefix}_{selected_date.strftime('%Y-%m-%d')}"
+
+    # ファイル名用のデータを抽出
+    def clean_for_filename(text):
+        """ファイル名に使用できない文字を除去"""
+        if pd.isna(text):
+            return ""
+        text = str(text).strip()
+        # ファイル名に使用できない文字を除去
+        text = re.sub(r'[<>:"/\\|?*\s\u3000]', '', text)
+        return text
+
+    # タイトルの抽出 (C5-E5) - 重複を除去
+    title_parts = []
+    seen_titles = set()
+    for col in [2, 3, 4]:  # C, D, E列 (0ベース)
+        if col < df_original.shape[1]:
+            value = df_original.iloc[4, col]  # 5行目 (0ベース)
+            if pd.notna(value) and str(value).strip():
+                clean_value = clean_for_filename(value)
+                if clean_value and clean_value not in seen_titles:
+                    title_parts.append(clean_value)
+                    seen_titles.add(clean_value)
+    title = ''.join(title_parts) if title_parts else "請求書"
+
+    # 事業所名の抽出 (B7)
+    business_name = ""
+    if df_original.shape[0] > 6:  # 7行目が存在するか
+        business_value = df_original.iloc[6, 1]  # B7 (0ベース)
+        business_name = clean_for_filename(business_value)
+
+    # 日付文字列の抽出 (作成日 - 今日の日付)
+    today = datetime.now().date()
+    date_str_from_invoice = today.strftime('%Y%m%d')
+
+    # D24に請求金額を設定（先に実行）
+    try:
+        cell = ws_template.cell(row=24, column=4)  # D24に請求金額
+        if cell.__class__.__name__ != 'MergedCell':
+            cell.value = f"{total:,}円"
+    except Exception:
+        pass
+
+    # 合計金額文字列の抽出 (テンプレートのD24から)
+    total_str_from_invoice = ""
+    try:
+        cell = ws_template.cell(row=24, column=4)  # D24から取得
+        if cell.value:
+            total_str_from_invoice = clean_for_filename(str(cell.value))
+    except Exception:
+        pass
+
+    # 合計金額が取得できない場合は計算値を使用
+    if not total_str_from_invoice:
+        total_str_from_invoice = f"{total}円"
+
+    # ファイル名を生成: 日付_タイトル_事業所名_合計金額
+    filename_parts = [date_str_from_invoice]
+    if title:
+        filename_parts.append(title)
+    if business_name:
+        filename_parts.append(business_name)
+    filename_parts.append(total_str_from_invoice)
+
+    base_filename = "_".join(filename_parts)
+
+    # 出力フォルダが指定されている場合はパスを結合
+    if output_folder:
+        base_filepath = os.path.join(output_folder, base_filename)
+    else:
+        base_filepath = base_filename
 
     if output_format == "excel":
-        output_path = f"{base_filename}.xlsx"
-        wb_template.save(output_path)
+        output_path = f"{base_filepath}.xlsx"
+
+        try:
+            wb_template.save(output_path)
+        except PermissionError:
+            # タイムスタンプを追加してリトライ
+            timestamp = int(time.time())
+            output_path = f"{base_filepath}_{timestamp}.xlsx"
+            wb_template.save(output_path)
+
         return output_path
     elif output_format == "pdf":
         # 一旦Excelで保存してからPDFに変換
-        temp_excel = f"{base_filename}_temp.xlsx"
-        output_path = f"{base_filename}.pdf"
+        temp_excel = f"{base_filepath}_temp.xlsx"
+        output_path = f"{base_filepath}.pdf"
 
         wb_template.save(temp_excel)
         excel_to_pdf(temp_excel, output_path)
@@ -237,28 +382,58 @@ def split_invoice_with_format_preservation(original_invoice_path, template_path,
 
 
 def excel_to_pdf(excel_path, pdf_path):
-    """ExcelファイルをPDFに変換する（簡易版）"""
+    """ExcelファイルをPDFに変換する（タイムアウト付き）"""
     try:
         import win32com.client
         import os
+        import time
+        import threading
 
-        # Excelアプリケーションを起動
-        excel = win32com.client.Dispatch("Excel.Application")
-        excel.Visible = False
-        excel.DisplayAlerts = False
+        success = [False]  # スレッド間で結果を共有
+        error_msg = [None]
 
-        # ワークブックを開く
-        workbook = excel.Workbooks.Open(os.path.abspath(excel_path))
+        def convert_with_excel():
+            try:
+                # Excelアプリケーションを起動
+                excel = win32com.client.Dispatch("Excel.Application")
+                excel.Visible = False
+                excel.DisplayAlerts = False
 
-        # PDFとして保存
-        workbook.ExportAsFixedFormat(0, os.path.abspath(pdf_path))
+                # ワークブックを開く
+                workbook = excel.Workbooks.Open(os.path.abspath(excel_path))
 
-        # リソースを解放
-        workbook.Close()
-        excel.Quit()
+                # PDFとして保存
+                workbook.ExportAsFixedFormat(0, os.path.abspath(pdf_path))
+
+                # リソースを解放
+                workbook.Close()
+                excel.Quit()
+
+                success[0] = True
+
+            except Exception as e:
+                error_msg[0] = str(e)
+
+        # 変換をスレッドで実行
+        convert_thread = threading.Thread(target=convert_with_excel)
+        convert_thread.daemon = True
+        convert_thread.start()
+
+        # 30秒でタイムアウト
+        convert_thread.join(timeout=30)
+
+        if convert_thread.is_alive():
+            # タイムアウトした場合、reportlabにフォールバック
+            print("Excel PDF変換がタイムアウトしました。reportlabを使用します。")
+            excel_to_pdf_reportlab(excel_path, pdf_path)
+        elif not success[0]:
+            # エラーが発生した場合、reportlabにフォールバック
+            print(f"Excel PDF変換でエラー: {error_msg[0]}。reportlabを使用します。")
+            excel_to_pdf_reportlab(excel_path, pdf_path)
 
     except Exception as e:
-        # エラー時はreportlabでフォールバック
+        # 全体的なエラー時はreportlabでフォールバック
+        print(f"PDF変換でエラー: {e}。reportlabを使用します。")
         excel_to_pdf_reportlab(excel_path, pdf_path)
 
 
