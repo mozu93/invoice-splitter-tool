@@ -199,25 +199,80 @@ def create_multi_month_invoice(original_invoice_path, template_path, output_file
     tax_row = subtotal_row + 1
     total_row = tax_row + 1
 
+    # 小計行の設定（B列にラベル、H列に金額、B-H列に罫線）
     try:
-        cell = ws_template.cell(row=subtotal_row, column=8)  # 小計
-        if cell.__class__.__name__ != 'MergedCell':
-            cell.value = f"{subtotal:,}円"
-    except Exception:
+        # B列に「小計」ラベル
+        cell_b = ws_template.cell(row=subtotal_row, column=2)
+        if cell_b.__class__.__name__ != 'MergedCell':
+            cell_b.value = "小計"
+
+        # H列に小計金額
+        cell_h = ws_template.cell(row=subtotal_row, column=8)
+        if cell_h.__class__.__name__ != 'MergedCell':
+            cell_h.value = f"{subtotal:,}円"
+
+        # B-H列に罫線を適用（34行目の書式を参照）
+        reference_row = 34
+        for col in range(2, 9):  # B列からH列まで (2-8)
+            ref_cell = ws_template.cell(row=reference_row, column=col)
+            target_cell = ws_template.cell(row=subtotal_row, column=col)
+            target_cell.border = copy.copy(ref_cell.border)
+            if col not in [2, 8]:  # B列とH列以外は書式もコピー
+                target_cell.font = copy.copy(ref_cell.font)
+                target_cell.fill = copy.copy(ref_cell.fill)
+                target_cell.alignment = copy.copy(ref_cell.alignment)
+    except Exception as e:
+        print(f"小計行設定エラー: {e}")
         pass
 
+    # 消費税行の設定（B列にラベル、H列に金額、B-H列に罫線）
     try:
-        cell = ws_template.cell(row=tax_row, column=8)  # 消費税
-        if cell.__class__.__name__ != 'MergedCell':
-            cell.value = f"{tax:,}円"
-    except Exception:
+        # B列に「消費税（10%）」ラベル
+        cell_b = ws_template.cell(row=tax_row, column=2)
+        if cell_b.__class__.__name__ != 'MergedCell':
+            cell_b.value = "消費税（10%）"
+
+        # H列に消費税金額
+        cell_h = ws_template.cell(row=tax_row, column=8)
+        if cell_h.__class__.__name__ != 'MergedCell':
+            cell_h.value = f"{tax:,}円"
+
+        # B-H列に罫線を適用
+        for col in range(2, 9):
+            ref_cell = ws_template.cell(row=reference_row, column=col)
+            target_cell = ws_template.cell(row=tax_row, column=col)
+            target_cell.border = copy.copy(ref_cell.border)
+            if col not in [2, 8]:
+                target_cell.font = copy.copy(ref_cell.font)
+                target_cell.fill = copy.copy(ref_cell.fill)
+                target_cell.alignment = copy.copy(ref_cell.alignment)
+    except Exception as e:
+        print(f"消費税行設定エラー: {e}")
         pass
 
+    # 合計行の設定（B列にラベル、H列に金額、B-H列に罫線）
     try:
-        cell = ws_template.cell(row=total_row, column=8)  # 合計
-        if cell.__class__.__name__ != 'MergedCell':
-            cell.value = f"{total:,}円"
-    except Exception:
+        # B列に「合計」ラベル
+        cell_b = ws_template.cell(row=total_row, column=2)
+        if cell_b.__class__.__name__ != 'MergedCell':
+            cell_b.value = "合計"
+
+        # H列に合計金額
+        cell_h = ws_template.cell(row=total_row, column=8)
+        if cell_h.__class__.__name__ != 'MergedCell':
+            cell_h.value = f"{total:,}円"
+
+        # B-H列に罫線を適用
+        for col in range(2, 9):
+            ref_cell = ws_template.cell(row=reference_row, column=col)
+            target_cell = ws_template.cell(row=total_row, column=col)
+            target_cell.border = copy.copy(ref_cell.border)
+            if col not in [2, 8]:
+                target_cell.font = copy.copy(ref_cell.font)
+                target_cell.fill = copy.copy(ref_cell.fill)
+                target_cell.alignment = copy.copy(ref_cell.alignment)
+    except Exception as e:
+        print(f"合計行設定エラー: {e}")
         pass
 
     # C24に元請求書のD24データ（請求等文言）を設定
@@ -383,7 +438,6 @@ def create_multi_month_invoice(original_invoice_path, template_path, output_file
 
         # 一時ファイルを削除
         try:
-            import os
             os.remove(temp_excel)
         except:
             pass
