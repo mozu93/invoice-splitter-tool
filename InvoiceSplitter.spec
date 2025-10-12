@@ -3,27 +3,24 @@
 block_cipher = None
 
 a = Analysis(
-    ['separateinvoice.py'],
+    ['invoice_splitter_gui.py'],
     pathex=[],
     binaries=[],
     datas=[
         ('請求書テンプレート_修正版.xlsx', '.'),
     ],
     hiddenimports=[
+        'tkinter',
+        'tkinterdnd2',
         'pandas',
         'openpyxl',
+        'openpyxl.cell._writer',
+        'openpyxl.styles',
         'lxml',
         'lxml.etree',
         'lxml._elementpath',
-        'tkinter',
-        'threading',
-        'datetime',
-        'win32com.client',
-        'reportlab.pdfgen',
-        'reportlab.lib.pagesizes',
-        'reportlab.pdfbase',
-        'reportlab.pdfbase.cidfonts',
-        'invoice_splitter_gui_v3',
+        'invoice_config',
+        'invoice_logger',
         'format_preserving_excel',
         'multi_month_invoice',
     ],
@@ -49,7 +46,7 @@ exe = EXE(
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,
-    console=False,  # GUIアプリケーションなのでコンソールを非表示
+    console=False,
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,

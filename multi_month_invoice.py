@@ -4,6 +4,7 @@ from openpyxl.utils.dataframe import dataframe_to_rows
 import re
 import os
 import time
+import copy
 from datetime import datetime
 
 def create_multi_month_invoice(original_invoice_path, template_path, output_filename_prefix, selected_dates, output_format="excel", output_folder=""):
@@ -20,22 +21,44 @@ def create_multi_month_invoice(original_invoice_path, template_path, output_file
 
     Returns:
         str: 出力ファイルのパス
+
+    Raises:
+        FileNotFoundError: ファイルが見つからない場合
+        ValueError: データ形式が不正な場合
+        Exception: その他のエラー
     """
+
+    # 入力パラメータ検証
+    if not selected_dates:
+        raise ValueError("選択された日付がありません")
+
+    if not os.path.exists(original_invoice_path):
+        raise FileNotFoundError(f"請求書ファイルが見つかりません: {original_invoice_path}")
+
+    if not os.path.exists(template_path):
+        raise FileNotFoundError(f"テンプレートファイルが見つかりません: {template_path}")
+
+    if output_folder and not os.path.exists(output_folder):
+        raise FileNotFoundError(f"出力フォルダが見つかりません: {output_folder}")
 
     # 1. 元となる請求書の読み込み
     df_original = None
     encodings = ['utf-8', 'shift_jis', 'cp932', 'euc-jp']
+    last_error = None
 
     for encoding in encodings:
         try:
             dfs = pd.read_html(original_invoice_path, encoding=encoding)
+            if not dfs:
+                continue
             df_original = dfs[0]
             break
         except Exception as e:
+            last_error = e
             continue
 
     if df_original is None:
-        raise Exception("すべてのエンコーディングで読み込みに失敗しました")
+        raise ValueError(f"請求書ファイルの読み込みに失敗しました\n最後のエラー: {last_error}")
 
     # 2. 明細部分の特定と抽出
     detail_start_index = 28  # 29行目から明細データ開始
@@ -149,7 +172,6 @@ def create_multi_month_invoice(original_invoice_path, template_path, output_file
             ws_template.insert_rows(base_detail_end)
 
         # 追加された行に罫線とフォーマットをコピー
-        import copy
         # 34行目（明細の最後の行）のフォーマットを参照
         reference_row = 34
         for insert_row in range(base_detail_end, base_detail_end + rows_to_insert):
@@ -195,7 +217,12 @@ def create_multi_month_invoice(original_invoice_path, template_path, output_file
                     pass
 
     # 8. 金額更新（動的な位置に）
-    subtotal_row = new_detail_end
+    # 明細が6行以下の場合は35行目、それを超える場合は動的に計算
+    if detail_count <= base_detail_rows:
+        subtotal_row = 35  # 小計は35行目
+    else:
+        subtotal_row = new_detail_end
+
     tax_row = subtotal_row + 1
     total_row = tax_row + 1
 

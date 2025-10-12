@@ -24,3 +24,15 @@ dist/
 
 # Distribution
 請求書分割ツール_配布版/
+
+# Logs
+logs/
+
+# Config
+config.json
+
+# Claude
+.claude/
+
+# Temp files
+nul
